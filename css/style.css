@@ -55,9 +55,48 @@ a {
 
 a:hover { color: #2f65a7; }
 
-a:focus {
+a:focus,
+button:focus,
+input:focus {
   outline: 3px solid #2f65a7;
   outline-offset: 2px;
+}
+
+/* FINAL PROJECT - makes sure anything with the hidden attribute stays hidden
+   even if a class below gives it display: flex/grid */
+[hidden] {
+  display: none !important;
+}
+
+/* text only screen readers get (like "opens in new tab").
+   from the WebAIM article "Invisible Content Just for Screen Reader Users" */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* shared button look for the new JS buttons */
+.reset-button,
+.faq-buttons button {
+  font-family: inherit;
+  font-size: 0.9em;
+  font-weight: 700;
+  padding: 10px 16px;
+  color: #00274c;
+  background-color: #ffffff;
+  border: 2px solid #00274c;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+.reset-button:hover,
+.faq-buttons button:hover {
+  background-color: #00274c;
+  color: #ffffff;
 }
 
 /* skip link (hidden till you tab) */
@@ -101,9 +140,48 @@ a:focus {
 
 .topnav ul {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 8px;
   list-style: none;
+}
+
+/* FINAL PROJECT - mobile menu button (JS shows it, see script.js) */
+.menu-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px;
+  font-family: inherit;
+  font-size: 1em;
+  font-weight: 700;
+  color: #00274c;
+  background-color: #ffcb05;
+  border: 2px solid #ffcb05;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.topnav .menu-button:focus {
+  outline-color: #ffffff;
+}
+
+/* 3 lines icon made with borders + a shadow so there's no text for screen readers to read */
+.menu-icon {
+  width: 20px;
+  height: 3px;
+  background-color: #00274c;
+  box-shadow: 0 -6px 0 #00274c, 0 6px 0 #00274c;
+}
+
+/* closed menu = list is hidden. the CSS reads the ARIA state so they always match.
+   :not([hidden]) = only once JS has shown the button, otherwise no-JS users would lose the nav */
+.menu-button:not([hidden])[aria-expanded="false"] + ul {
+  display: none;
+}
+
+.menu-button[aria-expanded="true"] + ul {
+  margin-top: 10px;
 }
 
 .topnav a {
@@ -247,24 +325,6 @@ main aside {
   margin-bottom: 6px;
 }
 
-.steps {
-  list-style: decimal;
-  padding-left: 22px;
-}
-
-.steps li {
-  margin-bottom: 12px;
-}
-
-.steps strong,
-.steps label {
-  display: block;
-}
-
-.steps label strong {
-  display: inline;
-  cursor: pointer;
-}
 
 .resources-box {
   background-color: #fff8dc;
@@ -287,24 +347,119 @@ main aside {
   line-height: 1.8;
 }
 
-/* checklist */
+/* FINAL PROJECT - READINESS CHECKLIST (js/checklist.js) */
+
+.checklist fieldset {
+  border: 0;
+}
+
+.steps {
+  list-style: none;
+  counter-reset: step;
+}
+
+/* each step is a grid: checkbox | title, and the description goes under the title */
+.steps li {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  column-gap: 10px;
+  padding: 12px;
+  margin-bottom: 8px;
+  border: 1px solid #dddddd;
+  border-left: 4px solid #dddddd;
+}
+
 .steps input {
-  width: 20px;
-  height: 20px;
-  margin-right: 8px;
-  vertical-align: middle;
+  width: 22px;
+  height: 22px;
+  margin: 2px 0 0;
+  accent-color: #00274c;
+  cursor: pointer;
+}
+
+.steps label {
+  font-weight: 700;
+  color: #00274c;
+  cursor: pointer;
+}
+
+/* "Step 1:" etc. comes from a CSS counter so the numbers stay right if steps change */
+.steps label::before {
+  counter-increment: step;
+  content: "Step " counter(step) ": ";
+}
+
+.steps p {
+  grid-column: 2;
+  margin: 4px 0 0;
+}
+
+/* done steps get a green edge + check mark + strikethrough on the title.
+   (not just color, so it works for colorblind users too) */
+.steps li:has(input:checked) {
+  background-color: #f1f8f2;
+  border-left-color: #2e7d32;
+}
+
+.steps input:checked + label {
+  text-decoration: line-through;
+}
+
+.steps input:checked + label::after {
+  content: " \2713";
+  color: #2e7d32;
+}
+
+.checklist-progress {
+  background-color: #e9eef4;
+  padding: 12px 15px;
+  margin-bottom: 15px;
+  border-left: 4px solid #00274c;
+}
+
+.checklist-progress label {
+  display: block;
+  font-weight: 700;
+  color: #00274c;
+}
+
+/* progress bar - accent-color colors the native bar */
+progress {
+  width: 100%;
+  height: 16px;
+  accent-color: #00274c;
 }
 
 .checklist-status {
   font-weight: 700;
   color: #00274c;
-  background-color: #e9eef4;
-  padding: 8px 12px;
+  margin: 5px 0 0;
 }
 
-/* cross out when checked */
-.steps input:checked + strong {
-  text-decoration: line-through;
+.checklist-done {
+  font-weight: 700;
+  padding: 12px 15px;
+  margin-top: 10px;
+  background-color: #f1f8f2;
+  border: 2px solid #2e7d32;
+}
+
+.checklist-actions {
+  margin-top: 15px;
+}
+
+.storage-note {
+  margin-top: 10px;
+  color: #8a1c1c;
+}
+
+/* "have a question?" link inside the navy what's next box */
+.faq-callout {
+  margin: 20px 0 0;
+}
+
+.next .faq-callout a {
+  color: #ffcb05;
 }
 
 .next {
@@ -422,6 +577,147 @@ main .newsletter {
   margin-bottom: 15px;
 }
 
+/* FINAL PROJECT - YOUR PROGRESS on the home page */
+main .my-progress {
+  border-top: 6px solid #00274c;
+}
+
+.next-up {
+  font-size: 1.05em;
+}
+
+.phase-progress {
+  list-style: none;
+}
+
+/* phase name | bar | count. wraps to 2 lines on small phones */
+.phase-progress li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #dddddd;
+}
+
+.phase-progress progress {
+  grid-column: 1 / 3;
+  grid-row: 2;
+}
+
+.phase-progress .count {
+  font-size: 0.9em;
+}
+
+.phase-progress .complete .count::after {
+  content: " \2713";
+  color: #2e7d32;
+  font-weight: 700;
+}
+
+.privacy-note {
+  font-size: 0.85em;
+  color: #555555;
+  margin: 12px 0 0;
+}
+
+/* FINAL PROJECT - FAQ PAGE (js/faq.js) */
+
+.faq-tools {
+  background-color: #ffffff;
+  padding: 20px;
+  border: 1px solid #dddddd;
+}
+
+.faq-search label {
+  display: block;
+  font-weight: 700;
+  color: #00274c;
+  margin-bottom: 5px;
+}
+
+.faq-search input {
+  width: 100%;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 1em;
+  border: 2px solid #555555;
+  border-radius: 4px;
+}
+
+.faq-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.faq-results {
+  margin: 12px 0 0;
+  font-weight: 600;
+}
+
+.faq-item {
+  border-top: 1px solid #dddddd;
+}
+
+.faq-item:last-child {
+  border-bottom: 1px solid #dddddd;
+}
+
+.faq-item h3 {
+  margin: 0;
+}
+
+/* the whole question is the button, so it's a big easy target */
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  padding: 15px 5px;
+  font-family: inherit;
+  font-size: 1em;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: left;
+  color: #00274c;
+  background-color: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.faq-question:hover {
+  color: #2f65a7;
+  text-decoration: underline;
+}
+
+/* arrow drawn with borders (no text, so screen readers don't read it). points down when closed */
+.faq-question::after {
+  content: "";
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-right: 3px solid currentColor;
+  border-bottom: 3px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.faq-question[aria-expanded="true"]::after {
+  transform: rotate(-135deg);
+}
+
+.faq-answer {
+  padding: 0 5px 15px;
+}
+
+.no-results {
+  background-color: #fff8dc;
+  padding: 20px;
+  border: 2px solid #ffcb05;
+}
+
 /* FOOTER */
 
 .footer {
@@ -511,9 +807,51 @@ main .newsletter {
     padding-right: 30px;
   }
 
-  /* nav in one row */
-  .topnav ul {
-    grid-template-columns: repeat(4, 1fr);
+  /* nav in one row (5 now with FAQ). no menu button on tablet+, the links always show */
+  .topnav ul,
+  .menu-button[aria-expanded="false"] + ul,
+  .menu-button[aria-expanded="true"] + ul {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    margin-top: 0;
+  }
+
+  .topnav .menu-button {
+    display: none;
+  }
+
+  .topnav a {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* FINAL PROJECT - progress rows go on one line: name | bar | count */
+  .phase-progress li {
+    grid-template-columns: 120px 1fr 110px;
+  }
+
+  .phase-progress progress {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  /* search box and buttons side by side */
+  .faq-tools {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    column-gap: 20px;
+    padding: 25px 30px;
+  }
+
+  .faq-buttons {
+    margin-top: 0;
+  }
+
+  .faq-results {
+    grid-column: 1 / 3;
   }
 
   .banner {
@@ -703,9 +1041,136 @@ main .newsletter {
   }
 }
 
+/*
+   FINAL PROJECT - WIDE DESKTOP - >=1280px
+   phase pages get a sticky "on this page" sidebar on the left.
+   script.js highlights the section you're reading in it.
+ */
+@media (min-width: 1280px) {
+
+  .logo-bar,
+  .topnav ul,
+  .banner h1,
+  main {
+    max-width: 1320px;
+  }
+
+  .phase-page {
+    grid-template-columns: 250px 1fr;
+    column-gap: 30px;
+  }
+
+  .phase-page > * {
+    grid-column: 2;
+  }
+
+  /* sidebar takes the whole left column. sticky only works with align-self: start,
+     otherwise the grid stretches it to the full height and there's nothing to stick */
+  .phase-page .jump-links {
+    grid-column: 1;
+    grid-row: 1 / span 5;
+    align-self: start;
+    position: sticky;
+    top: 20px;
+  }
+
+  .phase-page .jump-links ul {
+    display: block;
+  }
+
+  .phase-page .jump-links a {
+    padding: 8px 12px;
+    border-left: 4px solid transparent;
+    text-decoration: none;
+  }
+
+  .phase-page .jump-links a:hover {
+    text-decoration: underline;
+  }
+
+  .phase-page .jump-links a[aria-current="location"] {
+    border-left-color: #ffcb05;
+    background-color: #e9eef4;
+    text-decoration: underline;
+  }
+
+  /* there's more room now, so the FAQ answers get a max line length that's easier to read */
+  .faq-answer p {
+    max-width: 75ch;
+  }
+}
+
 /* smooth scroll only if reduced motion is off */
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+}
+
+/*
+   FINAL PROJECT - PRINT
+   so a student can print their checklist (or save it as a PDF) to bring to a team meeting
+ */
+@media print {
+
+  body {
+    background-color: #ffffff;
+    font-size: 12pt;
+  }
+
+  .skip-link,
+  .topnav,
+  .progress-nav,
+  .jump-links,
+  .video,
+  .checklist-actions,
+  .faq-tools,
+  .footer-links,
+  .next .button,
+  img {
+    display: none;
+  }
+
+  .banner {
+    background-color: #ffffff;
+    padding: 0 0 10px;
+  }
+
+  .banner h1 {
+    color: #000000;
+  }
+
+  main section,
+  main aside,
+  main .next {
+    border: 0;
+    padding: 0;
+    background-color: #ffffff;
+  }
+
+  .next h2,
+  .next p {
+    color: #000000;
+  }
+
+  /* print every FAQ answer, even the closed ones */
+  .faq-answer[hidden] {
+    display: block !important;
+  }
+
+  .faq-question::after {
+    display: none;
+  }
+
+  /* show where external links go, since you can't click paper */
+  .resources a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-weight: 400;
+    font-size: 0.8em;
+    overflow-wrap: anywhere;
+  }
+
+  .steps li {
+    break-inside: avoid;
   }
 }
