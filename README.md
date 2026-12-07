@@ -1,45 +1,40 @@
-# Plan Your Engaged Learning – SI 338 Final Project
+# SI 338 Final Project - Plan Your Engaged Learning
 
-**Live site:** https://alaincastanos.github.io/338finalproject/
+Live site: https://alaincastanos.github.io/338finalproject/
 
-My SI 338 (Fall 2026) final project. It's a coding project that builds on my Client Project, a site for the UMSI Engaged Learning Office (ELO). The client project only explained the three phases of an engaged learning project. This version adds accessible JavaScript tools so students can actually plan and track their own experience.
+This is my final project for SI 338. I built on my client project (the site for the UMSI Engaged Learning Office) and added some JavaScript so students can track their progress instead of just reading about the phases.
 
-## What's new in the final project
+## What I added
 
-| Feature | Where | What it does |
-|---|---|---|
-| Readiness Checklist | Preparing, Starting, During pages | Check off steps, see a progress bar, and get a message when a phase is done. Progress is saved with `localStorage` and there's a "Reset my progress" button. Screen readers hear each change through a `role="status"` live region. |
-| Your Progress tracker | Home page | Reads all three checklists and shows progress for each phase. It also tells you where to pick up next. If the site is open in two tabs, they stay in sync through the `storage` event. |
-| FAQ accordion | New `faq.html` page | Follows the WAI-ARIA accordion pattern (`button` inside the heading, `aria-expanded`, `aria-controls`). Includes Expand all / Collapse all, a live search with an announced result count, and links that open one question (e.g. `faq.html#scope-changes`). |
-| Adaptive navigation | Every page | On phones the main nav collapses behind a Menu button (WAI-ARIA disclosure pattern). Escape closes it and returns focus to the button. |
-| New wide breakpoint (1280px+) | Phase pages | "On this page" turns into a sticky sidebar. `IntersectionObserver` highlights the section you're reading with `aria-current="location"`. |
-| Print stylesheet | Every page | Prints the checklist with your checks, every FAQ answer, and the URLs of resource links. |
-| Accessibility fixes | Every page | Internal links no longer open new tabs. External links that do now say "(opens in new tab)" to screen readers. Fixed a mobile overflow bug on the Starting page. |
+- **Checklist** on the Preparing, Starting and During pages. You check off steps, a progress bar updates, and it gets saved with localStorage so it's still there later. There's also a reset button.
+- **Progress box** on the home page that shows how many steps you did in each phase.
+- **FAQ page** (faq.html). Click a question to open the answer, expand all / collapse all, and a search box.
+- **Menu button** on phones so the nav doesn't take up the whole screen.
+- **New 1280px breakpoint**. On big screens the "On this page" links become a sidebar that stays on the side while you scroll.
+- **Print styles** so the checklist and FAQ print nicely.
+- Some fixes: links to my own pages don't open new tabs anymore, and the Starting page doesn't scroll sideways on phones.
 
-Everything is **progressive enhancement**. With JavaScript turned off, all content, links and checkboxes still work. The JS-only tools stay hidden instead of showing broken buttons.
+If JavaScript is off you can still read everything, the JS stuff is just hidden.
 
 ## Files
 
-```
-index.html, prep.html, start.html, during.html, faq.html, 404.html
-css/html5reset.css   - reset (unchanged)
-css/style.css        - mobile first, then 768px, 1024px, 1280px (new) and print (new)
-js/script.js         - footer year, mobile menu, "on this page" highlighting
-js/checklist.js      - readiness checklist + home page progress tracker
-js/faq.js            - FAQ accordion, search, open-from-link
-```
+- index.html, prep.html, start.html, during.html, faq.html, 404.html
+- css/html5reset.css - reset
+- css/style.css - my styles (mobile first, then 768px, 1024px, 1280px and print)
+- js/script.js - footer year and menu button
+- js/checklist.js - checklist and home page progress
+- js/faq.js - FAQ questions and search
 
 ## Testing
 
-- Keyboard only (Tab / Shift+Tab / Enter / Space / Escape) and VoiceOver on macOS
-- axe-core (WCAG 2.2 AA + best practices) at 375, 768, 1024 and 1440px: 0 violations on every page
-- W3C Nu HTML Checker: 0 errors on every page. W3C CSS Validator: 0 errors, 0 warnings
-- Tested with JavaScript disabled, and in print preview
+- WAVE and axe on every page
+- W3C HTML and CSS validators
+- Keyboard only
+- Phone, tablet and desktop sizes
 
 ## References
 
-- WAI-ARIA Authoring Practices: [Accordion](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/), [Disclosure](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/)
-- MDN: [localStorage](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage), [Intersection Observer](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API), [status role](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/status_role), [aria-current](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-current)
-- WebAIM: [Invisible Content Just for Screen Reader Users](https://webaim.org/techniques/css/invisiblecontent/)
-- U-M brand colors: https://brand.umich.edu/design-resources/colors/
-- Photo credits and content-drafting notes are in comments in each HTML file. AI-assistance notes are at the bottom of `js/script.js`.
+- WAI-ARIA accordion example: https://www.w3.org/WAI/ARIA/apg/patterns/accordion/
+- MDN localStorage: https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage
+- U-M colors: https://brand.umich.edu/design-resources/colors/
+- Photo credits are in comments in the HTML files

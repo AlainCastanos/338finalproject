@@ -448,11 +448,6 @@ progress {
   margin-top: 15px;
 }
 
-.storage-note {
-  margin-top: 10px;
-  color: #8a1c1c;
-}
-
 /* "have a question?" link inside the navy what's next box */
 .faq-callout {
   margin: 20px 0 0;
@@ -580,10 +575,6 @@ main .newsletter {
 /* FINAL PROJECT - YOUR PROGRESS on the home page */
 main .my-progress {
   border-top: 6px solid #00274c;
-}
-
-.next-up {
-  font-size: 1.05em;
 }
 
 .phase-progress {
@@ -1085,12 +1076,6 @@ main .my-progress {
   }
 
   .phase-page .jump-links a:hover {
-    text-decoration: underline;
-  }
-
-  .phase-page .jump-links a[aria-current="location"] {
-    border-left-color: #ffcb05;
-    background-color: #e9eef4;
     text-decoration: underline;
   }
 
